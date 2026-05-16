@@ -13,6 +13,89 @@ motor de backtesting.
 
 ---
 
+> 🟢 **¿Quieres un Expert Advisor nativo de MT5?** Ve directamente a la
+> sección [**Expert Advisor MQL5**](#expert-advisor-mql5-recomendado-para-mt5).
+> La versión Python documentada debajo es una alternativa que se conecta a
+> MT5 desde fuera, no un EA.
+
+---
+
+## Expert Advisor MQL5 (recomendado para MT5)
+
+EA nativo escrito en MQL5 que corre **dentro** del terminal MetaTrader 5,
+adjunto a un gráfico de XAUUSD. No requiere Python ni procesos externos y
+se puede backtestear con el **Strategy Tester** nativo de MT5.
+
+### Estructura (`MQL5/Experts/XAUUSD_SMC/`)
+
+```
+XAUUSD_SMC_EA.mq5     EA principal: inputs, OnInit/OnTimer, ejecución
+Estrategia.mqh        Análisis SMC multi-timeframe y señales
+GestionRiesgo.mqh     Lotaje, niveles SL/TP y límites de riesgo
+Notificador.mqh       Notificaciones Telegram (WebRequest)
+FiltroNoticias.mqh    Calendario económico nativo de MQL5
+Utilidades.mqh        Logging, registro CSV y manejo de tiempo
+```
+
+### Instalación del EA
+
+1. Abre MetaTrader 5 → `Archivo → Abrir carpeta de datos`.
+2. Copia la carpeta `MQL5/Experts/XAUUSD_SMC` dentro de `MQL5/Experts/`
+   de esa carpeta de datos.
+3. Abre **MetaEditor**, abre `XAUUSD_SMC_EA.mq5` y pulsa **Compilar** (F7).
+   Debe compilar sin errores (los `.mqh` se incluyen automáticamente).
+4. En MT5, abre un gráfico de **XAUUSD** y arrastra el EA desde el
+   *Navegador → Asesores Expertos*.
+5. En el diálogo del EA marca **"Permitir trading algorítmico"** y revisa
+   los parámetros de entrada.
+6. Activa el botón global **"Trading algorítmico"** de la barra superior.
+
+### Telegram en el EA
+
+`Herramientas → Opciones → Asesores Expertos`, marca **"Permitir
+WebRequest para las URL listadas"** y añade:
+
+```
+https://api.telegram.org
+```
+
+Luego rellena los inputs `InpTelegramToken` e `InpTelegramChatId`. Si los
+dejas vacíos, el EA opera igual pero sin notificaciones.
+
+### Parámetros (inputs) del EA
+
+Todos configurables al adjuntar el EA o en el Strategy Tester:
+
+| Grupo | Inputs principales |
+|-------|--------------------|
+| Gestión de capital | `InpRiesgoPct` (5% por defecto), `InpMagic`, `InpMaxOpsDia`, `InpMargenLibreMin` |
+| Filtros | `InpSpreadMaxPuntos`, `InpAtrMinUSD` |
+| Horario (GMT) | sesiones Londres / Londres-NY, viernes cierre, lunes apertura |
+| Gestión de la operación | `InpAtrMultSL`, `InpTP1/2/3_RR`, `% cierre`, trailing |
+| Control de riesgo | pausa por pérdidas, DD diario/total, min. entre operaciones |
+| Noticias | `InpFiltroNoticias`, minutos antes/después |
+| Telegram | token y chat id |
+
+### Backtest del EA
+
+Usa el **Strategy Tester** de MT5 (`Ver → Probador de estrategias`):
+selecciona `XAUUSD_SMC_EA`, símbolo `XAUUSD`, modelo *"Cada tick basado en
+ticks reales"*, ≥ 2 años de histórico y ejecuta. El propio probador genera
+las métricas (beneficio, profit factor, drawdown, Sharpe, etc.) y la curva
+de balance.
+
+> Nota: el calendario económico nativo de MQL5 **no** está disponible en el
+> Strategy Tester; el filtro de noticias se desactiva automáticamente
+> durante el backtest.
+
+### Archivos generados por el EA
+
+En `MQL5/Files/`: `trading_log.txt` y `operaciones.csv`.
+
+---
+
+## Versión Python (alternativa, conexión externa a MT5)
+
 ## Arquitectura
 
 ```
@@ -101,7 +184,7 @@ Si lo dejas vacío, el robot funciona igual pero sin notificaciones.
 |-------|-------------|---------|
 | `modo` | `real`, `demo` o `backtest` | `demo` |
 | `trading.simbolo` | Símbolo del oro en tu broker | `XAUUSD` |
-| `trading.porcentaje_riesgo` | % del balance arriesgado por operación | `10` |
+| `trading.porcentaje_riesgo` | % del balance arriesgado por operación | `5` |
 | `trading.max_operaciones_dia` | Máximo de operaciones diarias | `3` |
 | `horario.sesiones_gmt` | Ventanas de trading (Londres / Londres-NY) | 08-12 / 13-17 |
 | `riesgo.drawdown_diario_pct` | Pausa el día si cae este % | `15` |

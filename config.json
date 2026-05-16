@@ -16,7 +16,7 @@
     "trading": {
         "magic_number": 20260516,
         "simbolo": "XAUUSD",
-        "porcentaje_riesgo": 10.0,
+        "porcentaje_riesgo": 5.0,
         "max_operaciones_dia": 3,
         "max_operaciones_simultaneas": 1,
         "margen_libre_minimo_pct": 30.0,

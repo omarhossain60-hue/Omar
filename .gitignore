@@ -1,0 +1,30 @@
+# Credenciales y configuracion sensible
+config.local.json
+*.env
+.env
+
+# Logs y registros
+trading_log.txt
+*.log
+operaciones.csv
+reportes/
+*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store

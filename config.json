@@ -1,0 +1,67 @@
+{
+    "modo": "demo",
+
+    "mt5": {
+        "login": 0,
+        "password": "",
+        "server": "",
+        "path": ""
+    },
+
+    "telegram": {
+        "token_telegram": "",
+        "chat_id": ""
+    },
+
+    "trading": {
+        "magic_number": 20260516,
+        "simbolo": "XAUUSD",
+        "porcentaje_riesgo": 5.0,
+        "max_operaciones_dia": 3,
+        "max_operaciones_simultaneas": 1,
+        "margen_libre_minimo_pct": 30.0,
+        "spread_maximo_puntos": 35,
+        "atr_minimo_usd": 0.4
+    },
+
+    "horario": {
+        "horario_inicio_gmt": "08:00",
+        "horario_fin_gmt": "17:00",
+        "sesiones_gmt": [
+            ["08:00", "12:00"],
+            ["13:00", "17:00"]
+        ],
+        "viernes_cierre_gmt": "20:00",
+        "lunes_apertura_gmt": "08:00"
+    },
+
+    "riesgo": {
+        "pausa_tras_perdidas_consecutivas": 2,
+        "horas_pausa": 4,
+        "drawdown_diario_pct": 15.0,
+        "drawdown_total_pct": 25.0,
+        "minutos_entre_operaciones": 60
+    },
+
+    "gestion_operacion": {
+        "atr_multiplicador_sl": 1.5,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.0,
+        "tp3_rr": 3.0,
+        "tp1_cierre_pct": 50,
+        "tp2_cierre_pct": 30,
+        "tp3_cierre_pct": 20,
+        "trailing_atr_mult": 1.0
+    },
+
+    "noticias": {
+        "minutos_bloqueo_antes": 30,
+        "minutos_bloqueo_despues": 30,
+        "palabras_alto_impacto": ["NFP", "Non-Farm", "FOMC", "CPI", "Fed", "Federal Funds", "ECB", "BCE", "Interest Rate", "Rate Decision"]
+    },
+
+    "backtest": {
+        "anos_historico": 2,
+        "balance_inicial": 10000.0
+    }
+}
